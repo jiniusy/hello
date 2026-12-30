@@ -1,0 +1,177 @@
+﻿<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S03 · 주류 상세 · 클라우디 베이 소비뇽 블랑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#222;font:16px/1.55 Arial,"Malgun Gothic",sans-serif}nav{display:flex;justify-content:center;gap:52px;border-bottom:1px solid #ccc}nav a{padding:22px 0 18px;font-size:15px;text-decoration:none;color:inherit}nav [aria-current]{border-bottom:3px solid;font-weight:bold}
+fieldset{border:none;padding:0;margin:0;min-width:0}legend,.question{font-weight:bold;font-size:18px;padding:0;margin-bottom:13px;display:block}
+.options{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+label{position:relative;cursor:pointer}input,button{font:inherit;color:inherit}
+svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.options span{position:relative;height:106px;border:1px solid #bbb;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:15px}
+.options span:hover{background:#f5f5f5;border-color:#555}
+input:checked+span{background:#eee;border:2px solid #222;font-weight:bold}
+input:checked+span:after{content:"✓";position:absolute;right:8px;top:7px;border-radius:50%;background:#222;color:#fff;width:20px;text-align:center;line-height:20px;font-size:13px}
+input:focus-visible+span,button:focus-visible{outline:2px solid;outline-offset:3px}
+.search{display:flex;align-items:center;gap:12px;padding:0 17px;border:1px solid #aaa;border-radius:5px}.search svg{width:25px}.search:focus-within{outline:2px solid}.search input{height:52px;flex:1;min-width:0;border:none;outline:none}
+
+[hidden]{display:none!important}body{margin-bottom:60px}
+a{color:inherit}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px;margin:6px 0}h2{font-size:19px;letter-spacing:-.4px}
+main{width:min(1120px,89%);margin:28px auto 36px}
+.back{display:inline-block;text-decoration:none;font-size:14px;margin-bottom:22px}
+.layout{display:grid;grid-template-columns: .86fr 1.24fr;gap:5%;align-items:start}
+.product{background:#f5f5f5;height:clamp(410px,56vh,545px);display:grid;place-items:center}
+.bottle{height:83%;width:100%;stroke:#444;stroke-width:1.4;fill:none;stroke-linejoin:round}
+.actions,.tags,.heading,.record,.metric,.bar,footer{display:flex;align-items:center;gap:10px}
+.actions{margin:16px 0 10px}.actions label{flex:1;position:relative;cursor:pointer}
+input{position:absolute;opacity:0}
+.actions span{display:block;padding:13px 4px;text-align:center;border:1px solid #222;font-weight:bold;border-radius:4px}
+.actions label:first-child span{background:#222;color:white}input:focus-visible+span{outline:2px solid;outline-offset:3px}
+input:checked+span{background:#eee!important;color:#222!important}
+input:checked+span::after{content:attr(data-done);font-size:16px}input:checked+span{font-size:0;line-height:24.8px}
+.note,small,footer{font-size:14px;color:#555}.tags{margin:15px 0 24px}.tags span{padding:4px 11px;border:1px solid #bbb;border-radius:3px;font-size:14px}
+.reason{border:1px solid #bbb;padding:20px 23px}
+.heading,footer{justify-content:space-between}.heading strong{font-size:14px}
+.record{margin:15px 0 12px;gap:14px}.record svg{height:74px;width:58px;background:#f5f5f5;padding:4px}
+.record b{display:block;margin-top:3px}.record strong{margin-left:auto;font-size:15px}
+.reason p,.pair p{line-height:1.7;word-break:keep-all}
+.taste{margin:25px 0 0}.taste .heading{margin-bottom:12px}
+.metric{display:grid;grid-template-columns:60px 1fr 40px 135px;gap:14px;font-size:15px;min-height:34px}
+.bar{gap:5px}.bar i{height:9px;background:#eee;flex:1}.bar .on{background:#555}
+.pair{display:none;border-top:1px solid #ccc;margin-top:20px;padding-top:18px}.pair p{margin-top:7px}
+#situation:target~main .pair{display:block}
+#situation:target~footer .toPair, .toBasic{display:none}
+#situation:target~footer .toBasic{display:inline}
+footer{max-width:1120px;width:89%;margin:26px auto;border-top:1px dashed #ccc;padding-top:14px;flex-wrap:wrap;font-size:13px}
+.feedback{display:none;font-size:14px;margin-top:10px}
+aside:has(#save:checked) .saved,aside:has(#compare:checked) .selected{display:block}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:22px}.product{height:300px}nav{gap:16px}.metric{grid-template-columns:48px 1fr 30px 110px;gap:6px;font-size:13px}h1{font-size:24px}.heading,.record{flex-wrap:wrap}}
+.intro{margin:10px 0 20px;line-height:1.65;word-break:keep-all}
+.reason{padding:14px 20px}.record{margin:8px 0}.record svg{height:58px;width:46px}
+.taste{margin-top:19px}.taste .heading{margin-bottom:6px}.metric{min-height:29px}
+.voices{margin-top:26px;padding:20px 26px;background:#f5f5f5}
+.overview{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4%;margin-top:10px}
+.voices p{font-size:15px;line-height:1.65;word-break:keep-all}
+.votes{display:grid;grid-template-columns:1fr 1fr 1.4fr;text-align:center;margin:0}
+.votes div{border-left:1px solid #ccc;font-size:14px;word-break:keep-all}
+.votes dd{margin:1px 0 0;font-weight:bold;font-size:23px}
+.pair{margin-top:10px;padding-top:10px;font-size:15px}
+@media(min-width:901px){main{margin-top:20px}.back{margin-bottom:16px}.product{height:452px}#situation:target~main .product{height:492px}}
+@media(max-width:900px){.overview{grid-template-columns:1fr;gap:16px}.votes div:first-child{border:0}}
+@media(min-width:901px){aside{position:sticky;top:20px;align-self:start}}
+
+.terms{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.terms button,select{font:inherit;font-size:14px;background:white;color:inherit;border:1px solid #aaa;border-radius:4px;padding:5px 10px;cursor:pointer}
+.terms button[aria-expanded=true]{background:#222;color:white}
+#meaning{position:absolute;top:calc(100% + 6px);left:0;max-width:100%;padding:13px 16px;box-sizing:border-box;background:white;border:1px solid #555;z-index:2;font-size:15px;word-break:keep-all}
+#meaning::before{content:"";position:absolute;bottom:100%;height:8px;left:0;right:0}
+.intro{margin:9px 0 14px}.taste{margin-top:15px}
+.taste label,.key{font-size:14px}.key{display:flex;gap:20px;flex-wrap:wrap;margin:9px 0;color:#444}
+.bar i{position:relative}.bar .marker:before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 2px);border:5px solid transparent;border-top:7px solid #222;border-bottom:0}
+.metric{min-height:31px}.metric .bar{margin-top:6px}
+.voices{padding:15px 22px;margin-top:20px}
+@media(min-width:901px){.product{height:514px}#situation:target~main .product{height:568px}}
+@media(max-width:600px){.key{gap:5px}.metric{grid-template-columns:44px 1fr 25px 88px}}
+</style></head><body>
+<div id="situation"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bottle2" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="39" ry="3" fill="#ddd" stroke="none"/>
+<path d="M49 32V64C49 80 27 75 27 98V211Q27 218 34 218H86Q93 218 93 211V98C93 75 71 80 71 64V32Z" fill="#ddd"/>
+<rect x="49" y="19" width="22" height="25" rx="2" fill="#aaa"/>
+<path d="M49 27h22 M32 212h56" stroke-width=".9"/>
+<rect x="29" y="107" width="62" height="65" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="136.5" font-size="8">CLOUDY BAY</text><text x="60" y="153.5" font-size="7">2024</text></g>
+<path d="M47 141.5h26" stroke-width=".65"/></symbol>
+<symbol id="bottle0" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="33" ry="3" fill="#ddd" stroke="none"/>
+<path d="M51 28C51 105 33 85 33 152V213Q33 218 38 218H82Q87 218 87 213V152C87 85 69 105 69 28Z" fill="#eee"/>
+<rect x="49" y="14" width="22" height="25" rx="2" fill="#aaa"/>
+<path d="M49 22h22 M38 212h44" stroke-width=".9"/>
+<rect x="35" y="137" width="50" height="61" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="164.5" font-size="14">Dr. L</text><text x="60" y="181.5" font-size="7">RIESLING</text></g>
+<path d="M47 169.5h26" stroke-width=".65"/></symbol></svg>
+<nav aria-label="주요 메뉴"><a href="S01-seven.html">홈</a><a href="S02-explore.html" aria-current="page">주류 탐색</a><a aria-disabled="true" title="준비 중">나의 아카이브</a><a aria-disabled="true" title="준비 중">저장함</a></nav>
+<main>
+<a class="back" href="S02-explore.html">← 주류 탐색으로 돌아가기</a>
+<div class="layout">
+<aside>
+<div class="product"><svg class="bottle" role="img" aria-label="클라우디 베이 소비뇽 블랑 2024"><use href="#bottle2"/></svg></div>
+<div class="actions">
+<label><input id="save" type="checkbox"><span data-done="✓ 저장됨">저장하기</span></label>
+<label><input id="compare" type="checkbox"><span data-done="✓ 선택됨">⇄ 비교해 보기</span></label>
+</div>
+<p class="feedback saved">저장했어요. 다시 누르면 저장이 취소돼요.</p>
+<p class="feedback selected">술을 하나 더 선택하면 비교할 수 있어요.　<a href="S02-explore.html">주류 탐색</a></p>
+</aside>
+<article>
+<p class="note">화이트 와인　·　2024　·　도수 13.5%</p>
+<h1>클라우디 베이 소비뇽 블랑</h1>
+<div class="terms">
+<button aria-controls="meaning" aria-expanded="false">시트러스 ⓘ</button>
+<button aria-controls="meaning" aria-expanded="false">산뜻한 산미 ⓘ</button>
+<button aria-controls="meaning" aria-expanded="false">가벼운 바디감 ⓘ</button>
+<div id="meaning" role="status" hidden></div></div>
+<p class="intro">레몬과 자몽처럼 상큼한 향이 먼저 느껴져요. 단맛이 적고 입안에 묵직하게 남지 않아 끝맛이 깔끔한 화이트 와인이에요.</p>
+<section class="reason">
+<div class="heading"><h2>나에게 추천하는 이유</h2><strong>취향 적합도 높음</strong></div>
+<div class="record"><svg class="bottle" aria-hidden="true"><use href="#bottle0"/></svg><div><small>이전에 마신 술</small><b>닥터 엘 리슬링</b></div><strong>내 만족도　4/5</strong></div>
+<p>지난번에 4점을 준 리슬링과 <b>새콤한 정도는 비슷하고 단맛은 더 적어요.</b></p>
+<p class="pair"><b>친구들과 가볍게 한잔할 때</b><br>이 와인의 상큼한 향이 해산물 파스타의 풍미와 잘 어울려요.</p>
+</section>
+<section class="taste">
+<div class="heading"><h2>맛과 향 비교</h2><label>이전에 마신 술　<select id="past"><option>닥터 엘 리슬링</option><option>오이스터 베이 피노 그리지오</option><option>준마이 긴죠</option></select></label></div>
+<div class="key"><span>■ 클라우디 베이 소비뇽 블랑</span><span id="legend"></span><span>강도 5단계</span></div>
+<div id="chart" aria-live="polite"></div>
+</section></article></div>
+<section class="voices">
+<div class="heading"><h2>마셔본 사람들은 이렇게 느꼈어요</h2><small>가상 응답 128명 · 복수 선택</small></div>
+<div class="overview">
+<p>과일 향과 깔끔한 끝맛을 꼽은 사람이 많았어요. 새콤함을 상쾌하게 느낀 사람도, 신맛이 강하다고 느낀 사람도 있었어요.</p>
+<dl class="votes"><div><dt>상큼해요</dt><dd>82%</dd></div><div><dt>깔끔해요</dt><dd>74%</dd></div><div><dt>과일 향이 풍부해요</dt><dd>68%</dd></div></dl>
+</div></section></main>
+<footer><span>S03 · 주류 상세　｜　음용 기록과 맛 점수는 예시이며 저장·선택은 이 화면에서만 유지됩니다.</span><a class="toPair" href="#situation">상황 추천으로 들어온 화면 보기 →</a><a class="toBasic" href="#">일반 탐색으로 들어온 화면 보기 →</a></footer>
+<script>
+const terms=document.querySelectorAll('.terms button'), meaning=document.getElementById('meaning')
+const definitions=['시트러스는 레몬, 자몽, 오렌지 같은 감귤류를 떠올리게 하는 향이에요.','산미는 혀에 느껴지는 신맛이에요. 사과를 한입 베어 물었을 때처럼 입안에 침이 고이는 새콤함을 떠올려 보세요.','바디감은 입안에서 느껴지는 무게감이에요. 우유보다 물을 마실 때처럼 가볍고 산뜻하게 느껴진다는 뜻이에요.']
+let pinnedTerm=null
+function displayTerm(tag){
+ const group=tag.closest('.terms,.words')
+ const tip=document.getElementById(tag.getAttribute('aria-controls'))
+ document.querySelectorAll('.terms button,.words button').forEach(b=>b.setAttribute('aria-expanded',b===tag))
+ document.querySelectorAll('#meaning,.meaning').forEach(el=>el.hidden=el!==tip)
+ tip.textContent=definitions[Array.from(terms).indexOf(tag)]
+}
+document.addEventListener('pointerover',e=>{
+ const tag=e.target.closest('.terms button,.words button')
+ if(tag&&e.pointerType!=='touch'&&!pinnedTerm)displayTerm(tag)
+})
+document.addEventListener('pointerout',e=>{
+ const group=e.target.closest('.terms,.words')
+ if(group&&!group.contains(e.relatedTarget)&&!pinnedTerm)hideTerms()
+})
+document.addEventListener('click',e=>{
+ const tag=e.target.closest('.terms button,.words button')
+ if(tag&&pinnedTerm!==tag){pinnedTerm=tag;displayTerm(tag)}
+ else if(!e.target.closest('#meaning,.meaning'))hideTerms()
+})
+function hideTerms(){
+ pinnedTerm=null
+ document.querySelectorAll('.terms button,.words button').forEach(b=>b.setAttribute('aria-expanded','false'))
+ document.querySelectorAll('#meaning,.meaning').forEach(el=>el.hidden=true)
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTerms()})
+const past=document.getElementById('past')
+function draw(){
+ const previous=[[3,4,3,2],[2,2,3,3],[2,2,4,2]][past.selectedIndex]
+ const name=past.value
+ document.getElementById('legend').textContent='▼ '+name
+ document.getElementById('chart').innerHTML=['단맛','산미','향','바디감'].map((label,i)=>{
+ const now=[1,4,4,2][i],before=previous[i]
+ const diff=now===before?'비슷해요':now>before?['더 달아요','더 새콤해요','더 풍부해요','더 묵직해요'][i]:['덜 달아요','덜 새콤해요','더 은은해요','더 가벼워요'][i]
+ const bars=[1,2,3,4,5].map(k=>'<i class="'+(k<=now?'on ':'')+(k===before?'marker':'')+'"></i>').join('')
+ return '<div class="metric"><b>'+label+'</b><div class="bar" role="img" aria-label="'+name+' '+before+'점" title="'+name+' '+before+'/5">'+bars+'</div><span>'+now+'/5</span><span>'+diff+'</span></div>'
+ }).join('')
+}
+past.onchange=draw
+draw()
+</script></body></html>

@@ -1,0 +1,71 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S01 · 주류 아카이브 · 일곱 잔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee;color:#222;font:16px/1.55 Arial,"Malgun Gothic",sans-serif}a{color:inherit;text-decoration:none}main{position:relative;min-width:980px;background:white;height:max(700px,100vh);text-align:center;--glass:min(11vw,17.6vh,166px);--tall:calc(var(--glass)*1.91667)}nav{display:flex;justify-content:center;gap:52px;border-bottom:1px solid #ccc}nav a{padding:22px 0 18px;font-size:15px}nav [aria-current]{border-bottom:3px solid;font-weight:bold}h1{margin:0 0 8px;padding-top:calc(max(700px,100vh)*.2 - 99px);font-size:42px;letter-spacing:-2px}p{margin:0} .hint,small{color:#666;font-size:14px}
+.line{position:absolute;height:0;top:70%;left:0;width:100%;display:flex;justify-content:center}
+main{overflow:clip}
+.line:before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#eee;border-block:1px solid #888}
+article{position:relative;width:min(12.3%,186px);top:calc(4px - var(--tall))}
+button{background:none;border:none;font:inherit;color:inherit;width:100%;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center}
+svg{width:var(--glass);height:var(--tall);stroke:#444;stroke-width:1.45;fill:none;stroke-linejoin:round;stroke-linecap:round}
+button span{margin-top:26px;border-bottom:2px solid transparent;padding:0 2px 5px}
+.info{display:none;width:310px;position:absolute;left:50%;transform:translateX(-50%);font-size:15px}
+.info b{display:block;margin:4px 0 6px;font-size:18px}.info p{word-break:keep-all}.info a{display:inline-block;margin-top:15px;text-decoration:underline;text-underline-offset:5px}
+article{pointer-events:none}
+button svg{pointer-events:auto}
+button span{opacity:0}
+article:hover,.line:not(:has(article:hover)) article:has(:focus-visible){z-index:1}
+article:hover button{pointer-events:auto}
+article:hover .info,.line:not(:has(article:hover)) article:has(:focus-visible) .info{display:block;pointer-events:auto;padding-top:16px;top:calc(var(--tall) + 49px)}
+article:hover button span,.line:not(:has(article:hover)) article:has(:focus-visible) button span{opacity:1;border-color:currentColor;font-weight:bold}
+article:hover svg,.line:not(:has(article:hover)) article:has(:focus-visible) svg{stroke-width:2}
+.line:has(article:hover) article:not(article:hover) svg,
+.line:not(:has(article:hover)):has(:focus-visible) article:not(:has(:focus-visible)) svg{
+  opacity:.32;
+  filter:blur(.75px);
+}
+@media (prefers-reduced-motion:no-preference){
+  .line svg{transition:opacity .18s ease,filter .18s ease}
+}
+article:first-child .info{left:max(50%,calc(169px - 6.95vw))}
+article:last-child .info{left:min(50%,calc(100% - 169px + 6.95vw))}
+@media(max-height:820px){button span{margin-top:17px;padding-bottom:2px}.line article .info{top:calc(var(--tall) + 44px)!important;padding-top:3px!important}.info b{margin:0}.info a{margin-top:5px}}
+</style>
+<main><nav><a href="#" aria-current="page">홈</a><a href="S02-explore.html">주류 탐색</a><a aria-disabled="true" title="준비 중">나의 아카이브</a><a aria-disabled="true" title="준비 중">저장함</a></nav>
+<h1>주류 아카이브</h1><p class="hint">궁금한 잔에 마우스를 올리거나 탭 키로 선택해 보세요.</p>
+<section class="line" aria-label="내 취향에서 시작하는 주류 탐색">
+<article id="glass0"><button aria-describedby="text0" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c0"><path d="M38 63 C35 94 18 134 60 153 C102 134 85 94 82 63Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c0)"><rect x="0" y="105" width="120" height="46" fill="#eee" stroke="none"/><path d="M0 105H120" stroke="#777"/></g>
+<path d="M38 63 C35 94 18 134 60 153 C102 134 85 94 82 63Z"/><path d="M57 153 Q60 163 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 164 L63 153"/>
+</svg><span>리슬링</span></button><div class="info" id="text0"><small>화이트 와인</small><b>산뜻한 산미</b><p>지난번에 5점 만점에 4점을 준 와인이에요.</p></div></article>
+<article id="glass1"><button aria-describedby="text1" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c1"><path d="M15 147 Q21 202 45 209 H75 Q99 202 105 147Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c1)"><rect x="0" y="164" width="120" height="43" fill="#ddd" stroke="none"/><path d="M0 164H120" stroke="#777"/></g>
+<path d="M15 147 Q21 202 45 209 H75 Q99 202 105 147Z"/><path d="M44 209 L41 221 H79 L76 209 M20 150 H100"/>
+</svg><span>준마이 긴죠</span></button><div class="info" id="text1"><small>사케 · 15%</small><b>은은한 과일 향</b><p>평소 좋아하는 과일 향을 사케에서도 느껴보세요.</p></div></article>
+<article id="glass5"><button aria-describedby="text5" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c5"><path d="M8 107 Q8 150 60 158 Q112 150 112 107Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c5)"><rect x="0" y="118" width="120" height="38" fill="#ddd" stroke="none"/><path d="M0 118H120" stroke="#777"/></g>
+<path d="M8 107 Q8 150 60 158 Q112 150 112 107Z"/><path d="M57 158 Q60 168 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 169 L63 158"/>
+</svg><span>다이키리</span></button><div class="info" id="text5"><small>칵테일</small><b>라임 · 산뜻한 산미</b><p>리슬링의 산미를 좋아했다면 라임의 새콤함도 즐겨보세요.</p></div></article>
+<article id="glass2"><button aria-describedby="text2" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c2"><path d="M29 31 C25 70 4 113 60 136 C116 113 95 70 91 31Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c2)"><rect x="0" y="82" width="120" height="52" fill="#ccc" stroke="none"/><path d="M0 82H120" stroke="#777"/></g>
+<path d="M29 31 C25 70 4 113 60 136 C116 113 95 70 91 31Z"/><path d="M57 136 Q60 146 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 147 L63 136"/>
+</svg><span>소비뇽 블랑</span></button><div class="info" id="text2"><small>화이트 와인 · 12%</small><b>시트러스 · 가벼운 바디감</b><p>좋아했던 리슬링과 산미는 비슷하고 단맛은 더 적어요.</p><a href="S03-detail.html">소비뇽 블랑 자세히 보기 →</a></div></article>
+<article id="glass3"><button aria-describedby="text3" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c3"><path d="M16 122 L21 216 Q21 221 26 221 H94 Q99 221 99 216 L104 122Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c3)"><rect x="0" y="173" width="120" height="41" fill="#aaa" stroke="none"/><path d="M0 173H120" stroke="#777"/></g>
+<path d="M16 122 L21 216 Q21 221 26 221 H94 Q99 221 99 216 L104 122Z"/><path d="M21 214 H99 M26 130 L29 205"/>
+</svg><span>싱글 몰트</span></button><div class="info" id="text3"><small>위스키 · 40%</small><b>고소한 맛</b><p>과일 향과는 다른 고소한 풍미가 궁금할 때 골라보세요.</p></div></article>
+<article id="glass6"><button aria-describedby="text6" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c6"><path d="M44 41 C39 106 40 146 60 158 C80 146 81 106 76 41Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c6)"><rect x="0" y="65" width="120" height="91" fill="#ddd" stroke="none"/><path d="M0 65H120" stroke="#777"/></g>
+<path d="M44 41 C39 106 40 146 60 158 C80 146 81 106 76 41Z"/><path d="M57 158 Q60 168 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 169 L63 158"/>
+</svg><span>프로세코</span></button><div class="info" id="text6"><small>스파클링 와인</small><b>청사과 향 · 가벼운 기포</b><p>좋아하는 과일 향에 산뜻한 기포가 더해져요.</p></div></article>
+<article id="glass4"><button aria-describedby="text4" type="button"><svg viewBox="0 0 120 230" aria-hidden="true"><defs><clipPath id="c4"><path d="M22 65 C21 92 -1 131 60 158 C121 131 99 92 98 65Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c4)"><rect x="0" y="104" width="120" height="52" fill="#ddd" stroke="none"/><path d="M0 104H120" stroke="#777"/></g>
+<path d="M22 65 C21 92 -1 131 60 158 C121 131 99 92 98 65Z"/><path d="M57 158 Q60 168 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 169 L63 158"/>
+</svg><span>피노 그리</span></button><div class="info" id="text4"><small>화이트 와인 · 13%</small><b>부드러운 질감 · 과일 향</b><p>소비뇽 블랑보다 산미가 낮고 부드러운 맛이 나요.</p></div></article>
+</section></main></html>

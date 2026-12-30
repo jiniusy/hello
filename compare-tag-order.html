@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow · 맛 태그와 영문명 위치 비교</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#100E0C;--serif:"Noto Serif KR",Batang,serif}
+#a {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:12px;max-width:1060px;margin:auto;padding:16px}
+figure{margin:0;min-width:0}
+figcaption{padding:12px 0 20px;text-align:center;color:var(--pa-muted);font:var(--pa-type-body,400 16px/24px var(--pa-font-ui))}
+figcaption strong{color:var(--pa-accent);margin-right:12px}
+.crop{overflow:hidden;height:535px}
+.crop .home{width:1440px;height:900px;left:50%;margin-left:-720px;top:-310px;pointer-events:none}
+.crop .shelf{width:1238px;margin-left:-619px}
+.crop .drink{grid-column:4;--reflection:1}
+.crop .shelf::before,.crop .drink::after,.crop .note,.crop .note>*{opacity:1;visibility:visible;translate:none}
+.crop .glass{filter:brightness(1.09)}
+#a .crop .note{width:360px}
+
+#a .tags .note small {color:#FFFFFF99}
+#a .tags .note b {display:flex;justify-content:center;gap:7px;margin-top:16px}
+.tags b span {border:1px solid #DBB88955;color:#F1DABD;border-radius:6px;padding:4px 10px;background:#DBB8890D}
+
+</style>
+<main id="a">
+<figure class="tags">
+<figcaption><strong>A</strong>영문명 위</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><h2 lang="en">Sauvignon Blanc</h2>
+          <small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <b><span>시트러스</span><span>산뜻한 산미</span><span>가벼운 바디감</span></b></div>
+</article></div></section></div>
+</figure>
+<figure class="tags">
+<figcaption><strong>B</strong>영문명 아래</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <h2 lang="en">Sauvignon Blanc</h2>
+          <b><span>시트러스</span><span>산뜻한 산미</span><span>가벼운 바디감</span></b></div>
+</article></div></section></div>
+</figure>
+</main>

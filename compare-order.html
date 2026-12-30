@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow · 주류명 순서 비교</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#100E0C;--serif:"Noto Serif KR",Batang,serif}
+#a {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:12px;max-width:1060px;margin:auto;padding:16px}
+figure{margin:0;min-width:0}
+figcaption{padding:12px 0 20px;text-align:center;color:var(--pa-muted);font:var(--pa-type-body,400 16px/24px var(--pa-font-ui))}
+figcaption strong{color:var(--pa-accent);margin-right:12px}
+.crop{overflow:hidden;height:535px}
+.crop .home{width:1440px;height:900px;left:50%;margin-left:-720px;top:-310px;pointer-events:none}
+.crop .shelf{width:1238px;margin-left:-619px}
+.crop .drink{grid-column:4;--reflection:1}
+.crop .shelf::before,.crop .drink::after,.crop .note,.crop .note>*{opacity:1;visibility:visible;translate:none}
+.crop .glass{filter:brightness(1.09)}
+#a .crop .note{width:360px}
+</style>
+<main id="a">
+<figure class="sans">
+<figcaption><strong>A</strong>영문명 먼저</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><h2 lang="en">Sauvignon Blanc</h2>
+          <small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <b>시트러스 · 산뜻한 산미 · 가벼운 바디감</b>
+          <p>좋아했던 리슬링과 산미는 비슷하고 단맛은 더 적어요.</p></div>
+</article></div></section></div>
+</figure>
+<figure class="mix">
+<figcaption><strong>B</strong>한글 정보 먼저</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <h2 lang="en">Sauvignon Blanc</h2>
+          <b>시트러스 · 산뜻한 산미 · 가벼운 바디감</b>
+          <p>좋아했던 리슬링과 산미는 비슷하고 단맛은 더 적어요.</p></div>
+</article></div></section></div>
+</figure>
+</main>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow · 주류 정보 묶음 비교</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#100E0C;--serif:"Noto Serif KR",Batang,serif}
+#a {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:12px;max-width:1440px;margin:auto;padding:16px}
+figure{margin:0;min-width:0}
+figcaption{padding:12px 0 20px;text-align:center;color:var(--pa-muted);font:var(--pa-type-body,400 16px/24px var(--pa-font-ui))}
+figcaption strong{color:var(--pa-accent);margin-right:12px}
+.crop{overflow:hidden;height:535px}
+.crop .home{width:1440px;height:900px;left:50%;margin-left:-720px;top:-310px;pointer-events:none}
+.crop .shelf{width:1238px;margin-left:-619px}
+.crop .drink{grid-column:4;--reflection:1}
+.crop .shelf::before,.crop .drink::after,.crop .note,.crop .note>*{opacity:1;visibility:visible;translate:none}
+.crop .glass{filter:brightness(1.09)}
+#a .crop .note{width:360px}
+
+#a .group .profile {
+  width:336px;margin:16px auto 0;padding:13px 8px;
+  background:#DBB88910;border:1px solid #DBB8892E;border-radius:6px;
+}
+#a .group .profile b {margin:0}
+#a .group .profile p {margin-top:5px}
+#a .tags .note b {display:flex;justify-content:center;gap:7px;margin-top:16px}
+.tags b span {border:1px solid #DBB88955;color:#F1DABD;border-radius:6px;padding:4px 10px;background:#DBB8890D}
+#a .tags .note p {margin-top:12px}
+</style>
+<main id="a">
+<figure class="base">
+<figcaption><strong>A</strong>현재 배치</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <h2 lang="en">Sauvignon Blanc</h2>
+          <b>시트러스 · 산뜻한 산미 · 가벼운 바디감</b>
+          <p>좋아했던 리슬링과 산미는 비슷하고 단맛은 더 적어요.</p></div>
+</article></div></section></div>
+</figure>
+<figure class="group">
+<figcaption><strong>B</strong>맛과 추천 이유를 한 묶음으로</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <h2 lang="en">Sauvignon Blanc</h2>
+          <div class="profile"><b>시트러스 · 산뜻한 산미 · 가벼운 바디감</b>
+          <p>좋아했던 리슬링과 산미는 비슷하고 단맛은 더 적어요.</p></div></div>
+</article></div></section></div>
+</figure>
+<figure class="tags">
+<figcaption><strong>C</strong>맛 키워드별로 구분</figcaption>
+<div class="crop"><section class="home walnut"><div class="shelf"><article class="drink d4">
+<span class="glass" aria-hidden="true"></span>
+<div class="note"><small>소비뇽 블랑 · 화이트 와인 · 12%</small>
+          <h2 lang="en">Sauvignon Blanc</h2>
+          <b><span>시트러스</span><span>산뜻한 산미</span><span>가벼운 바디감</span></b>
+          <p>좋아했던 리슬링과 산미는 비슷하고 단맛은 더 적어요.</p></div>
+</article></div></section></div>
+</figure>
+</main>

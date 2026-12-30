@@ -1,0 +1,430 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S04 · 주류 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#222;font:16px/1.55 Arial,"Malgun Gothic",sans-serif}nav{display:flex;justify-content:center;gap:52px;border-bottom:1px solid #ccc}nav a{padding:22px 0 18px;font-size:15px;text-decoration:none;color:inherit}nav [aria-current]{border-bottom:3px solid;font-weight:bold}
+fieldset{border:none;padding:0;margin:0;min-width:0}legend,.question{font-weight:bold;font-size:18px;padding:0;margin-bottom:13px;display:block}
+.options{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+label{position:relative;cursor:pointer}input,button{font:inherit;color:inherit}
+svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.options span{position:relative;height:106px;border:1px solid #bbb;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:15px}
+.options span:hover{background:#f5f5f5;border-color:#555}
+input:checked+span{background:#eee;border:2px solid #222;font-weight:bold}
+input:checked+span:after{content:"✓";position:absolute;right:8px;top:7px;border-radius:50%;background:#222;color:#fff;width:20px;text-align:center;line-height:20px;font-size:13px}
+input:focus-visible+span,button:focus-visible{outline:2px solid;outline-offset:3px}
+.search{display:flex;align-items:center;gap:12px;padding:0 17px;border:1px solid #aaa;border-radius:5px}.search svg{width:25px}.search:focus-within{outline:2px solid}.search input{height:52px;flex:1;min-width:0;border:none;outline:none}
+
+[hidden]{display:none!important}body{margin-bottom:60px}main{max-width:1220px;width:88%;margin:32px auto}button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:23px}h3{font-size:19px}p,small{color:#555}small{font-size:14px}
+.hero{background:#f5f5f5;padding:34px 44px;position:relative;border:1px solid #ddd}
+.hero p{margin:6px 0 21px;overflow-wrap:anywhere}.primary{background:#222;color:white;padding:12px 24px;border-radius:4px;font-weight:bold;font-size:15px}
+@media(min-width:881px){.hero:not(.open) :is(h1,p){max-width:55%;word-break:keep-all}}
+.still{position:absolute;right:5%;bottom:33px;width:39%;display:flex;align-items:end;justify-content:center;gap:4%;border-bottom:3px double #aaa}
+.cup{height:100%;width:auto;max-width:100%;stroke:#444;fill:none;stroke-width:1.45;stroke-linejoin:round}
+.still svg{height:144px;width:19%}.still svg:nth-child(3){height:176px}
+.still svg:nth-child(3){height:144px}
+@media(max-width:1080px){.still svg:nth-child(3){height:116px}}
+.hero.open{padding:23px 40px}.open h1{font-size:23px}.open p,.open .still{display:none}.open #toggle{position:absolute;right:40px;top:26px;background:none;color:#222;padding:0}
+form{display:grid;gap:18px;padding-top:20px}.row,.foodrow{display:grid;grid-template-columns:195px 1fr;align-items:center}
+legend{float:left;width:195px;padding-top:22px}legend,.question{font-size:16px;margin:0}.options{gap:9px}.options span{height:72px;gap:3px;background:white;font-size:14px}.options svg{height:25px}.search{background:white}.search input{height:42px}
+.actions,.toolbar,.head,.filters,.meta,.chips,.foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.actions{justify-content:flex-end}.actions .primary{min-width:180px}
+.head,.toolbar,.meta,.foot{justify-content:space-between}.head{margin:35px 0 14px}.head small{font-weight:400;margin-left:9px}
+.toolbar{border-bottom:1px solid #ccc;margin-bottom:20px}.chips{gap:28px}.chips button{padding:10px 0 12px;border-bottom:3px solid transparent}
+.chips [aria-pressed=true]{border-color:#222;font-weight:bold}.filters{margin-bottom:20px}.filters select{border:1px solid #aaa;padding:8px 12px;background:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
+article{position:relative}.photo{background:#f5f5f5;display:flex;align-items:end;justify-content:center;height:222px;padding:8px 0 17px}
+.photo svg{width:125px}.photo:hover{background:#eee}.photo:hover svg{stroke-width:2}
+.pick{position:absolute;right:10px;top:10px;opacity:0;pointer-events:none;border:1px solid #aaa;background:white;border-radius:4px;padding:7px 11px;font-size:14px}
+article:hover .pick,article:focus-within .pick,.pick[aria-pressed=true]{opacity:1;pointer-events:auto}
+.pick:hover,.pick[aria-pressed=true]{background:#222;color:white;border-color:#222}
+article:has(.pick[aria-pressed=true]) .photo{outline:2px solid;outline-offset:-2px}
+@media(hover:none){.pick{opacity:1;pointer-events:auto}}
+.meta{font-size:13px;margin:13px 0 3px;color:#555;gap:4px}.meta b{color:#222}article p{font-size:14px;margin-top:4px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #888;z-index:3;padding:14px max(6%,calc((100% - 1220px)/2));flex-wrap:nowrap}
+body:has(#bar:not([hidden])){padding-bottom:105px}
+html{scroll-padding-bottom:115px}
+.limit{max-width:175px;word-break:keep-all} @media(max-width:1100px){#bar{flex-wrap:wrap;gap:6px}.limit{max-width:none;width:100%}body:has(#bar:not([hidden])){padding-bottom:150px}} #choices{display:grid;grid-template-columns:1fr 1fr;flex:1;gap:16px}
+.slot{display:flex;align-items:center;gap:12px;padding:4px 14px;border:1px solid #ccc;min-height:64px;font-size:15px}
+.slot svg{width:34px;height:54px;flex-shrink:0}
+.slot button{margin-left:auto;font-size:21px;padding:0 6px}
+.slot.free{border-style:dashed;color:#666;justify-content:center}
+#unpick{padding:10px}
+@media(max-width:840px){#bar{flex-direction:column;gap:6px;padding:8px}#choices{width:100%;gap:6px}.slot{font-size:12px;gap:4px;padding:3px;min-height:46px}.slot svg{display:none}body:has(#bar:not([hidden])){padding-bottom:145px}}
+button:disabled{opacity:.45;cursor:default}#summary{margin-bottom:15px;overflow-wrap:anywhere}#empty{padding:42px;text-align:center;background:#f5f5f5}
+dialog{width:min(640px,92%);border:1px solid;padding:28px}dialog::backdrop{background:#0005}dialog p{margin:16px 0}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+@media(max-width:1080px){main{width:94%}.hero{padding:26px}.grid{gap:20px 14px}.still{right:2%;width:37%}.still svg:nth-child(3){height:146px}.still svg{height:116px}.options span{font-size:13px}.hero.open{padding:22px}.options{gap:5px}}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.still{display:none}.row,.foodrow{display:block}legend{float:none;padding:0 0 10px;width:auto}.options{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}nav{gap:14px;flex-wrap:wrap}.chips{gap:15px}.open #toggle{right:16px}.open h1{font-size:19px}}
+.product-name{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.product-name h3 button{text-align:left;word-break:keep-all}
+.bookmark{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-3px -6px -3px 0}
+.bookmark svg{width:23px;height:23px;fill:none;stroke:currentColor}
+.bookmark[aria-pressed=true] svg{fill:currentColor}
+.bookmark:hover{background:#eee;border-radius:50%}
+</style><style>
+html:has(dialog[open]){overflow:hidden}
+#duo{width:min(1180px,87vw);max-height:92vh;padding:0;border:1px solid #555;color:#222}
+#duo::backdrop{background:rgba(0,0,0,.49)}
+#duo header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid #ddd;gap:14px}
+#duo header h2{font-size:22px}
+#duo header small{font-weight:normal;margin-left:10px;font-size:13px}
+
+
+
+
+#dismiss{font-size:25px;line-height:1;width:36px;height:36px}
+#stage{padding:20px 5% 26px}
+.board4{display:grid;grid-template-columns:1fr 130px 1fr;align-items:center}
+.item{text-align:center;position:relative;min-width:0}
+.item svg.cup{height:clamp(124px,18vh,170px);display:block;margin:auto;width:118px}
+.item h3{margin:5px 0;font-size:19px;word-break:keep-all}
+.item .bookmark{position:static;display:inline-grid;place-items:center;vertical-align:middle;margin:-5px 0 -5px 4px}
+.item small{font-size:14px}.item p{margin:6px 0 0;font-size:14px}
+.item .fit4{font-size:14px;margin-top:6px;font-weight:bold}
+.item:last-of-type{grid-column:3}
+#stage .graph{grid-area:2/1/3/4;margin:18px 0}
+.scalehead{font-size:13px;color:#666;text-align:center;margin-bottom:7px}
+.pairrow{display:grid;grid-template-columns:1fr 130px 1fr;align-items:center;border-top:1px solid #e3e3e3;min-height:41px;text-align:center}
+.pairrow:last-child{border-bottom:1px solid #e3e3e3}
+.pairrow b,.single b{font-size:15px}
+.score{display:flex;align-items:center;justify-content:center;gap:15px;font-size:14px}
+.strips{display:flex;width:65%;gap:5px;position:relative}
+.strips i{background:#e6e6e6;height:11px;flex:1;position:relative}
+.strips .lit{background:#494949}
+.C .score{justify-content:flex-start}
+.C .score:first-child,.C .score:first-child .strips{flex-direction:row-reverse}
+.C .strips{width:77%}
+
+
+#stage.B .graph{grid-area:1/2/2/3;padding:10px 5%}
+
+
+
+
+
+
+.conclusion{display:flex;gap:20px;align-items:center;justify-content:center;background:#f4f4f4;padding:18px 22px;word-break:keep-all}
+.conclusion p{margin:0;font-size:15px}
+.conclusion b{font-size:17px;white-space:nowrap}
+
+
+
+@media(max-width:1050px){#duo{width:95vw}#stage{padding:15px 3%}.B .board4{grid-template-columns:1fr 1.6fr 1fr}.item h3{font-size:16px}.conclusion{flex-direction:column;gap:4px}.switch button{padding:6px}.board4,.pairrow{grid-template-columns:1fr 85px 1fr}}
+@media(max-width:760px){#duo header{flex-wrap:wrap;padding:10px}.switch{order:3}.board4,.B .board4{grid-template-columns:1fr 1fr;gap:6px}.item:last-of-type{grid-column:2}#stage .graph,#stage.B .graph{grid-area:2/1/3/3}.pairrow{grid-template-columns:1fr 54px 1fr}.score{gap:3px}.strips{gap:2px}.C .strips{width:64%}.B .item svg.cup{height:132px}.links button{font-size:13px}}
+</style>
+<nav aria-label="주요 메뉴"><a href="S01-seven.html">홈</a><a href="#" aria-current="page">주류 탐색</a><a aria-disabled="true" title="준비 중">나의 아카이브</a><a aria-disabled="true" title="준비 중">저장함</a></nav>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="cup0" viewBox="0 0 120 230"><defs><clipPath id="c0"><path d="M38 63 C35 94 18 134 60 153 C102 134 85 94 82 63Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c0)"><rect x="0" y="105" width="120" height="46" fill="#eee" stroke="none"/><path d="M0 105H120" stroke="#777"/></g>
+<path d="M38 63 C35 94 18 134 60 153 C102 134 85 94 82 63Z"/><path d="M57 153 Q60 163 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 164 L63 153"/>
+</symbol><symbol id="cup1" viewBox="0 0 120 230"><defs><clipPath id="c1"><path d="M15 147 Q21 202 45 209 H75 Q99 202 105 147Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c1)"><rect x="0" y="164" width="120" height="43" fill="#ddd" stroke="none"/><path d="M0 164H120" stroke="#777"/></g>
+<path d="M15 147 Q21 202 45 209 H75 Q99 202 105 147Z"/><path d="M44 209 L41 221 H79 L76 209 M20 150 H100"/>
+</symbol><symbol id="cup5" viewBox="0 0 120 230"><defs><clipPath id="c5"><path d="M8 107 Q8 150 60 158 Q112 150 112 107Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c5)"><rect x="0" y="118" width="120" height="38" fill="#ddd" stroke="none"/><path d="M0 118H120" stroke="#777"/></g>
+<path d="M8 107 Q8 150 60 158 Q112 150 112 107Z"/><path d="M57 158 Q60 168 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 169 L63 158"/>
+</symbol><symbol id="cup2" viewBox="0 0 120 230"><defs><clipPath id="c2"><path d="M29 31 C25 70 4 113 60 136 C116 113 95 70 91 31Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c2)"><rect x="0" y="82" width="120" height="52" fill="#ccc" stroke="none"/><path d="M0 82H120" stroke="#777"/></g>
+<path d="M29 31 C25 70 4 113 60 136 C116 113 95 70 91 31Z"/><path d="M57 136 Q60 146 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 147 L63 136"/>
+</symbol><symbol id="cup3" viewBox="0 0 120 230"><defs><clipPath id="c3"><path d="M16 122 L21 216 Q21 221 26 221 H94 Q99 221 99 216 L104 122Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c3)"><rect x="0" y="173" width="120" height="41" fill="#aaa" stroke="none"/><path d="M0 173H120" stroke="#777"/></g>
+<path d="M16 122 L21 216 Q21 221 26 221 H94 Q99 221 99 216 L104 122Z"/><path d="M21 214 H99 M26 130 L29 205"/>
+</symbol><symbol id="cup6" viewBox="0 0 120 230"><defs><clipPath id="c6"><path d="M44 41 C39 106 40 146 60 158 C80 146 81 106 76 41Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c6)"><rect x="0" y="65" width="120" height="91" fill="#ddd" stroke="none"/><path d="M0 65H120" stroke="#777"/></g>
+<path d="M44 41 C39 106 40 146 60 158 C80 146 81 106 76 41Z"/><path d="M57 158 Q60 168 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 169 L63 158"/>
+</symbol><symbol id="cup4" viewBox="0 0 120 230"><defs><clipPath id="c4"><path d="M22 65 C21 92 -1 131 60 158 C121 131 99 92 98 65Z"/></clipPath></defs>
+<ellipse cx="60" cy="225" rx="48" ry="3" fill="#ddd" stroke="none"/>
+<g clip-path="url(#c4)"><rect x="0" y="104" width="120" height="52" fill="#ddd" stroke="none"/><path d="M0 104H120" stroke="#777"/></g>
+<path d="M22 65 C21 92 -1 131 60 158 C121 131 99 92 98 65Z"/><path d="M57 158 Q60 168 58 207 Q58 218 32 220 Q60 225 88 220 Q62 218 62 207 L62 169 L63 158"/>
+</symbol></svg>
+<style>
+.item .image4{position:relative;display:block;width:100%}
+.image4 span{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:6px 16px;background:#222;color:white;font-size:14px;opacity:0;white-space:nowrap;border-radius:4px}
+.image4:hover span,.image4:focus-visible span{opacity:1}
+.item h3 button[data-read]:hover{text-decoration:underline;text-underline-offset:4px}
+.words{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0;position:relative}
+.words button{font-size:14px;padding:4px 9px;border:1px solid #aaa;border-radius:4px}
+.words button[aria-expanded=true]{background:#222;color:white}
+.meaning{position:absolute;top:calc(100% + 6px);z-index:2;left:4%;width:92%;border:1px solid #555;background:white;padding:13px 16px;font-size:15px;text-align:left;word-break:keep-all}
+.meaning::before{content:"";position:absolute;bottom:100%;height:8px;left:0;right:0}
+</style>
+<dialog id="duo" aria-labelledby="heading4"><header><h2 id="heading4">주류 비교 <small>S04 · 예시 데이터</small></h2><button id="dismiss" aria-label="비교 닫기">×</button></header><div id="stage"></div></dialog><main>
+<section class="hero" id="hero">
+<h1 id="headline" aria-live="polite">오늘은 어떤 술이 어울릴까요?</h1>
+<p id="intro">함께하는 사람과 음식, 분위기에 맞는 술을 찾아보세요.</p>
+<div class="still" aria-hidden="true"><svg class="cup"><use href="#cup1"/></svg><svg class="cup"><use href="#cup5"/></svg><svg class="cup"><use href="#cup2"/></svg><svg class="cup"><use href="#cup3"/></svg><svg class="cup"><use href="#cup6"/></svg></div>
+<button class="primary" id="toggle" aria-expanded="false" aria-controls="situation">내 상황에 맞는 술 찾기　⌄</button>
+<form id="situation" hidden>
+
+<div class="foodrow"><label class="question" for="food">어떤 음식과 함께하나요?</label><div class="search"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M23 23l9 9"/></svg><input type="search" id="food" list="foods" placeholder="음식이나 메뉴를 검색해 보세요" autocomplete="off"><datalist id="foods"><option value="치즈"></option><option value="스테이크"></option><option value="파스타"></option><option value="해산물 파스타"></option><option value="회"></option><option value="초밥"></option><option value="치킨"></option><option value="삼겹살"></option><option value="피자"></option><option value="과일"></option></datalist></div></div>
+<div class="row"><strong class="question">누구와 함께하나요?</strong><div class="options"><label><input type="radio" name="people" value="혼자"><span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="10" r="5"/><path d="M9.5 28v-1a8.5 8.5 0 0 1 17 0v1"/></svg>혼자</span></label><label><input type="radio" name="people" value="연인"><span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="10" cy="12" r="4"/><path d="M3.2 26.4v-1a6.8 6.8 0 0 1 13.6 0v1"/><circle cx="26" cy="12" r="4"/><path d="M19.2 26.4v-1a6.8 6.8 0 0 1 13.6 0v1"/></svg>연인</span></label><label><input type="radio" name="people" value="친구들"><span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="9" r="4"/><path d="M11.2 23.4v-1a6.8 6.8 0 0 1 13.6 0v1"/><circle cx="6" cy="15" r="3"/><path d="M0.9000000000000004 25.8v-1a5.1 5.1 0 0 1 10.2 0v1"/><circle cx="30" cy="15" r="3"/><path d="M24.9 25.8v-1a5.1 5.1 0 0 1 10.2 0v1"/></svg>친구들</span></label><label><input type="radio" name="people" value="동료·지인"><span><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="11" width="28" height="19" rx="3"/><path d="M12 11V6h12v5M4 18q14 6 28 0M18 19v4"/></svg>동료·지인</span></label><label><input type="radio" name="people" value="가족"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 17 18 5l14 12M8 14v17h7V21h6v10h7V14"/></svg>가족</span></label><label><input type="radio" name="people" value="그 외"><span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="8" cy="18" r="1.8" fill="currentColor"/><circle cx="18" cy="18" r="1.8" fill="currentColor"/><circle cx="28" cy="18" r="1.8" fill="currentColor"/></svg>그 외</span></label></div></div>
+<div class="row"><strong class="question">어떤 분위기를 원하나요?</strong><div class="options"><label><input type="radio" name="mood" value="가볍게 한잔"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 7h24L18 20ZM18 20v10m-7 0h14M11 12h14"/></svg>가볍게 한잔</span></label><label><input type="radio" name="mood" value="신나게"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 31 12 12l12 12ZM10 19l7 7M19 14l4-5M24 17l7-2M16 10V4M27 6h3m-1.5-1.5v3M27 24l4 2"/></svg>신나게</span></label><label><input type="radio" name="mood" value="편안하게"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 30 6 18C-2 7 12 1 18 11 24 1 38 7 30 18Z"/></svg>편안하게</span></label><label><input type="radio" name="mood" value="여유롭게"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 27Q1 8 31 5Q30 35 7 27ZM4 32 23 14"/></svg>여유롭게</span></label><label><input type="radio" name="mood" value="새로운 맛 도전"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 3Q20 17 33 18Q20 19 19 33Q18 19 5 18Q18 17 19 3ZM7 4v7M3.5 7.5h7"/></svg>새로운 맛 도전</span></label></div></div>
+
+<div class="actions"><span id="error" role="alert"></span><button type="reset">선택 초기화</button><button class="primary">추천받기</button></div></form></section>
+<section aria-label="탐색 결과"><div class="head"><h2><span id="title">주류 둘러보기</span><small id="count" aria-live="polite"></small></h2><button id="back" hidden>전체 주류 보기 ↗</button></div>
+<div class="toolbar"><div class="chips" id="types"></div><button id="more" aria-expanded="false" aria-controls="filters">상세 필터　＋</button></div>
+<div class="filters" hidden id="filters"><label>맛과 향　<select id="taste"><option value="">전체</option><option>상큼한</option><option>과일 향</option><option>깔끔한</option><option>부드러운</option><option>고소한</option></select></label>
+<label>도수　<select id="abv"><option value="">전체</option><option>10% 미만</option><option>10~20%</option><option>20% 초과</option></select></label><button id="clear">필터 초기화</button></div>
+<div class="grid" id="list"></div><div hidden id="empty">조건에 맞는 술이 없어요.　<button id="reset"><u>필터 초기화</u></button></div>
+<aside class="foot" id="bar" aria-label="비교할 술" hidden><small class="limit" id="notice" aria-live="polite">선택한 두 술의 차이를 확인해 보세요.</small><div id="choices" aria-live="polite"></div><div class="actions"><button class="primary" id="compare"></button><button id="unpick" aria-label="비교 선택을 모두 해제하고 닫기">닫기 ×</button></div></aside></section>
+<dialog id="detail"><div class="foot"><h2 id="name"></h2><button id="close">닫기 ×</button></div><div id="body"></div></dialog></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bottle2" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="39" ry="3" fill="#ddd" stroke="none"/>
+<path d="M49 32V64C49 80 27 75 27 98V211Q27 218 34 218H86Q93 218 93 211V98C93 75 71 80 71 64V32Z" fill="#ddd"/>
+<rect x="49" y="19" width="22" height="25" rx="2" fill="#aaa"/>
+<path d="M49 27h22 M32 212h56" stroke-width=".9"/>
+<rect x="29" y="107" width="62" height="65" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="136.5" font-size="8">CLOUDY BAY</text><text x="60" y="153.5" font-size="7">2024</text></g>
+<path d="M47 141.5h26" stroke-width=".65"/></symbol>
+<symbol id="bottle1" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="45" ry="3" fill="#ddd" stroke="none"/>
+<path d="M47 43L44 77Q44 84 30 96Q21 104 21 124V211Q21 218 28 218H92Q99 218 99 211V124Q99 104 90 96Q76 84 76 77L73 43Z" fill="#aaa"/>
+<rect x="46" y="28" width="28" height="15" rx="2" fill="#eee"/>
+<path d="M46 36h28 M26 212h68" stroke-width=".9"/>
+<rect x="23" y="112" width="74" height="84" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="151" font-size="21">獺祭</text><text x="60" y="168" font-size="13">45</text></g>
+<path d="M47 156h26" stroke-width=".65"/></symbol>
+<symbol id="bottle3" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="52" ry="3" fill="#ddd" stroke="none"/>
+<path d="M45 71V93Q45 100 26 109Q13 114 13 130V209Q13 218 23 218H97Q107 218 107 209V130Q107 114 94 109Q75 100 75 93V71Z" fill="#ccc"/>
+<rect x="44" y="49" width="32" height="25" rx="2" fill="#aaa"/>
+<path d="M44 57h32 M19 212h82" stroke-width=".9"/>
+<rect x="16" y="128" width="88" height="65" rx="10" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="157.5" font-size="11">BALVENIE</text><text x="60" y="174.5" font-size="13">12</text></g>
+<path d="M47 162.5h26" stroke-width=".65"/></symbol>
+<symbol id="bottle0" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="33" ry="3" fill="#ddd" stroke="none"/>
+<path d="M51 28C51 105 33 85 33 152V213Q33 218 38 218H82Q87 218 87 213V152C87 85 69 105 69 28Z" fill="#eee"/>
+<rect x="49" y="14" width="22" height="25" rx="2" fill="#aaa"/>
+<path d="M49 22h22 M38 212h44" stroke-width=".9"/>
+<rect x="35" y="137" width="50" height="61" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="164.5" font-size="14">Dr. L</text><text x="60" y="181.5" font-size="7">RIESLING</text></g>
+<path d="M47 169.5h26" stroke-width=".65"/></symbol>
+<symbol id="bottle6" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="42.5" ry="3" fill="#ddd" stroke="none"/>
+<path d="M49 32C49 98 19 81 19 147V211Q19 218 26 218H94Q101 218 101 211V147C101 81 71 98 71 32Z" fill="#bbb"/>
+<rect x="49" y="16" width="22" height="25" rx="2" fill="#eee"/>
+<path d="M49 24h22 M28.5 212h63" stroke-width=".9"/>
+<rect x="25.5" y="134" width="69" height="56" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="159" font-size="10">LA MARCA</text><text x="60" y="176" font-size="7">PROSECCO</text></g>
+<path d="M47 164h26" stroke-width=".65"/></symbol>
+<symbol id="bottle4" viewBox="0 0 120 230">
+<ellipse cx="60" cy="221" rx="37" ry="3" fill="#ddd" stroke="none"/>
+<path d="M49 38V68Q49 79 34 89Q25 95 25 116V211Q25 218 31 218H89Q95 218 95 211V116Q95 95 86 89Q71 79 71 68V38Z" fill="#eee"/>
+<rect x="49" y="18" width="22" height="25" rx="2" fill="#aaa"/>
+<path d="M49 26h22 M34 212h52" stroke-width=".9"/>
+<rect x="31" y="116" width="58" height="68" rx="1" fill="white" stroke-width=".85"/>
+<g fill="#333" stroke="none" text-anchor="middle"><text x="60" y="147" font-size="8">OYSTER BAY</text><text x="60" y="164" font-size="7">PINOT GRIGIO</text></g>
+<path d="M47 152h26" stroke-width=".65"/></symbol>
+</svg>
+<script>
+const sources={"클라우디 베이 소비뇽 블랑":"https://www.cloudybay.com/drupal/sites/default/files/2024-09/CloudyBay-TastingNotes-SauvignonBlanc-2024.pdf","닷사이 45":"https://shop.yutaka.london/products/dassai-45-junmai-daiginjo-sake-720ml-16","발베니 더블우드 12년":"https://www.alko.fi/en/products/117557/the-balvenie-doublewood-12-year-old-single-malt","닥터 엘 리슬링":"https://loosenbrosusa.com/wp-content/uploads/2025/11/Loosen-Bros-Dr-L-Riesling-2024-Info.pdf","라 마르카 프로세코":"https://www.lamarca.it/wp-content/uploads/2022/12/LaMarca-Prosecco-DOC-Treviso-brut-IT-EN.pdf","오이스터 베이 피노 그리지오":"https://www.lcbo.com/en/oyster-bay-pinot-grigio-326090"}
+function strength(d){return (d[0]===5?'예시 도수 ':'도수 ')+d[3]+'%'}
+const $=id=>document.getElementById(id)
+const drinks=[
+[2,'클라우디 베이 소비뇽 블랑','와인',13.5,'상큼한 시트러스 · 가벼운 바디감','높음','상큼한 깔끔한','해산물 파스타 회 치즈','친구들 연인','가볍게 한잔','리슬링과 산미는 비슷하고 단맛은 더 적어요.'],
+[1,'닷사이 45','사케',16,'은은한 과일 향 · 깔끔한 끝맛','보통','과일 향 깔끔한','회 초밥 해산물','가족 동료·지인','편안하게','은은한 과일 향 뒤로 깔끔한 맛이 남아요.'],
+[5,'다이키리','칵테일',22,'상큼한 라임 · 산뜻한 산미','보통','상큼한 과일 향','피자 치킨','친구들 그 외','새로운 맛 도전','라임의 새콤함이 선명한 칵테일이에요.'],
+[3,'발베니 더블우드 12년','위스키',40,'고소한 풍미 · 묵직한 여운','낮음','고소한','스테이크 치즈','혼자 동료·지인','여유롭게','고소한 풍미가 길게 이어져 천천히 즐기기 좋아요.'],
+[0,'닥터 엘 리슬링','와인',8.5,'상큼한 사과 향 · 은은한 단맛','높음','상큼한 과일 향','과일 치킨 삼겹살','혼자 가족','편안하게','상큼한 과일 향과 은은한 단맛이 어우러져요.'],
+[6,'라 마르카 프로세코','와인',11,'청사과 향 · 가벼운 기포','높음','과일 향 상큼한 깔끔한','치즈 피자 과일','친구들 연인','신나게','청사과 향과 가벼운 기포가 산뜻해요.'],
+[4,'오이스터 베이 피노 그리지오','와인',12.5,'부드러운 질감 · 과일 향','보통','부드러운 과일 향','파스타 해산물 스테이크','연인 가족','여유롭게','소비뇽 블랑보다 산미가 낮고 부드러워요.']]
+let type='전체',context=null,picks=[]
+const savedKey='archive.s02.saved.v1'
+let saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||'[]'))}catch{}
+function bookmark(i){
+ const name=drinks[i][1], active=saved.has(name)
+ return '<button class="bookmark" data-save="'+i+'" aria-label="'+name+' 저장" aria-pressed="'+active+'" title="'+(active?'저장 해제':'저장하기')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button>'
+}
+const originalCopy=[$('headline').textContent,$('intro').textContent]
+function banner(open){
+ let [heading,description]=originalCopy
+ if(context){
+  const [food,who,mood]=context
+  const company={'혼자':'혼자','연인':'연인과','친구들':'친구들과','동료·지인':'동료나 지인과','가족':'가족과','그 외':'함께'}[who]||''
+  const moment={'가볍게 한잔':'가볍게 한잔할 때','신나게':'신나게 즐길 때','편안하게':'편안하게 쉬고 싶을 때','여유롭게':'여유를 즐길 때','새로운 맛 도전':'새로운 맛을 시도할 때'}[mood]
+  heading=open?'어떤 자리로 바꿔볼까요?':moment?[company,moment].filter(Boolean).join(' '):company?company+' 즐기기 좋은 술':'오늘의 메뉴에 어울리는 술'
+  const last=food.charCodeAt(food.length-1)
+  const particle=last>=44032&&last<=55203?( (last-44032)%28?'과':'와'):''
+  description=food?particle?food+particle+' 잘 어울리는 술을 골랐어요.':'오늘의 메뉴 · '+food:'오늘의 자리와 평소 취향에 맞춰 술을 골랐어요.'
+ }
+ $('headline').textContent=heading
+ $('intro').textContent=description
+}
+function expand(open){
+ banner(open)
+ $('hero').classList.toggle('open',open);$('situation').hidden=!open
+ $('toggle').setAttribute('aria-expanded',open)
+ $('toggle').textContent=open?'접기　∧':context?'상황 변경하기　⌄':'내 상황에 맞는 술 찾기　⌄'
+ $('error').textContent=''
+}
+$('toggle').onclick=()=>expand($('situation').hidden)
+$('situation').onreset=()=>$('error').textContent=''
+$('situation').onsubmit=e=>{
+ e.preventDefault()
+ let f=new FormData(e.target), values=[$('food').value.trim(),f.get('people'),f.get('mood')]
+ if(!values.some(Boolean)){$('error').textContent='원하는 조건을 하나 이상 선택해 주세요.';return}
+ context=values;expand(false);clearFilters();$('back').focus({preventScroll:true})
+}
+$('back').onclick=()=>{context=null;expand(false);clearFilters()}
+$('more').onclick=()=>{let show=$('filters').hidden;$('filters').hidden=!show;$('more').setAttribute('aria-expanded',show);$('more').textContent=show?'상세 필터　−':'상세 필터　＋'}
+function clearFilters(){type='전체';$('taste').value=$('abv').value='';render()}
+$('clear').onclick=$('reset').onclick=clearFilters
+$('taste').onchange=$('abv').onchange=render
+for(const t of ['전체','와인','사케','칵테일','위스키']){
+ let b=document.createElement('button');b.textContent=t;b.onclick=()=>{type=t;render()};$('types').append(b)
+}
+function match(d){
+ let [food,who,mood]=context||[]
+ let word=food&&d[7].split(' ').find(w=>food.includes(w))
+ let people=who&&d[8].includes(who),feel=mood===d[9]
+ return {score:(word?4:0)+(people?1:0)+(feel?3:0)+({'높음':1,'보통':.5,'낮음':0}[d[5]]),why:word?word+' 요리와 함께 즐겨보세요.':feel?'‘'+mood+'’에 어울리는 한 잔이에요.':people?'함께하는 사람을 고려한 추천이에요.':d[10]}
+}
+function render(){
+ for(let b of $('types').children)b.setAttribute('aria-pressed',b.textContent===type)
+ $('title').textContent=context?'추천 주류 예시':'주류 둘러보기'
+ $('back').hidden=!context
+ let ids=drinks.map((_,i)=>i)
+ if(context)ids.sort((a,b)=>match(drinks[b]).score-match(drinks[a]).score).splice(4)
+ ids=ids.filter(i=>{let d=drinks[i];return(type==='전체'||type===d[2])&&d[6].includes($('taste').value)&&(!$('abv').selectedIndex||$('abv').selectedIndex===(d[3]<10?1:d[3]<=20?2:3))})
+ $('count').textContent=ids.length+'개';$('empty').hidden=!!ids.length
+ $('list').innerHTML=ids.map(i=>{
+ let d=drinks[i]
+ return '<article><button style="width:100%" class="photo" aria-label="'+d[1]+' 정보 보기" data-id="'+i+'"><svg aria-hidden="true" class="cup"><use href="#'+(d[0]===5?'cup':'bottle')+d[0]+'"/></svg></button><button class="pick" data-pick="'+i+'">⇄ 비교해 보기</button><div class="meta"><span>'+d[2]+' · '+strength(d)+'</span><b>취향 적합도 '+d[5]+'</b></div><div class="product-name"><h3><button data-id="'+i+'">'+d[1]+'</button></h3>'+bookmark(i)+'</div><p>'+d[4]+'</p>'+(context?'<p>'+match(d).why+'</p>':'')+'</article>'
+ }).join('');selection()
+}
+function selection(){
+ $('bar').hidden=!picks.length; $('notice').hidden=picks.length!==2
+ $('compare').disabled=picks.length!==2
+ $('compare').textContent='비교하기 ('+picks.length+'/2)'
+ $('choices').innerHTML=picks.map(i=>{
+  const [id,name]=drinks[i]
+  return '<div class="slot"><svg aria-hidden="true" class="cup"><use href="#'+(id===5?'cup':'bottle')+id+'"/></svg><strong>'+name+'</strong><button data-remove="'+i+'" aria-label="'+name+' 비교 선택 해제">×</button></div>'
+ }).join('')+(picks.length===1?'<div class="slot free">술을 하나 더 선택하면 비교할 수 있어요.</div>':'')
+ for(const el of $('list').querySelectorAll('.pick')){
+  const i=+el.dataset.pick, selected=picks.includes(i)
+  el.setAttribute('aria-pressed',selected)
+  el.disabled=!selected&&picks.length===2
+  el.textContent=selected?'✓ 선택됨':el.disabled?'2개 선택 완료':'⇄ 비교해 보기'
+  el.setAttribute('aria-label',drinks[i][1]+(selected?' 비교 선택 해제':' 비교해 보기'))
+ }
+}
+function togglePick(i){
+ if(picks.includes(i))picks=picks.filter(x=>x!==i)
+ else if(picks.length<2)picks.push(i)
+ selection()
+}
+$('choices').onclick=e=>{
+ const remove=e.target.closest('[data-remove]')
+ if(remove)togglePick(+remove.dataset.remove)
+}
+$('unpick').onclick=()=>{picks=[];selection()}
+$('list').onclick=e=>{
+ const mark=e.target.closest('[data-save]')
+ if(mark){
+  const name=drinks[mark.dataset.save][1], active=!saved.has(name)
+  if(active)saved.add(name);else saved.delete(name)
+  mark.setAttribute('aria-pressed',active)
+  mark.title=active?'저장 해제':'저장하기'
+  try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{}
+  return
+ }
+ const pick=e.target.closest('[data-pick]')
+ if(pick){togglePick(+pick.dataset.pick);return}
+ let b=e.target.closest('[data-id]');if(!b)return
+ let d=drinks[b.dataset.id]
+ $('name').textContent=d[1];$('body').innerHTML='<p>'+d[2]+' · '+strength(d)+'　|　취향 적합도 '+d[5]+'</p><b>'+d[4]+'</b><p>'+d[10]+'</p>'+(sources[d[1]]?'<p><a target="_blank" rel="noopener" href="'+sources[d[1]]+'">제품 도수 출처 ↗</a></p>':'<p>칵테일의 도수는 재료와 배합에 따라 달라요.</p>')+(d[0]===2?'<a href="S03-detail.html">소비뇽 블랑 상세 보기 →</a>':'')
+ $('detail').showModal()
+}
+const scores=[[1,4,4,2],[2,2,4,2],[2,4,3,2],[2,1,5,5],[3,4,3,2],[2,3,3,2],[2,2,3,3]]
+const attrs=['단맛','산미','향','바디감']
+const short=['소비뇽 블랑','닷사이 45','다이키리','발베니 12년','리슬링','프로세코','피노 그리지오']
+function bars(v,m){
+ return '<span class="strips" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=v?'lit ':'')+(i===m?'marker':'')+'"></i>').join('')+'</span>'
+}
+const definitions=[
+ ['레몬이나 자몽, 오렌지 껍질을 떠올리게 하는 상큼한 향이에요.','바디감은 입안에서 느껴지는 무게감이에요. 우유보다 물을 마실 때처럼 가볍고 산뜻하게 느껴져요.'],
+ ['과일을 한입 베어 물었을 때처럼 향이 살짝 퍼져요.','삼킨 뒤 입안에 맛이 오래 남지 않아요.'],
+ ['라임을 갓 짰을 때처럼 싱그러운 향이에요.','산미는 혀에 느껴지는 신맛이에요. 사과를 베어 물었을 때처럼 입안에 침이 고이는 새콤함이에요.'],
+ ['구운 견과류나 볶은 곡물을 떠올리게 하는 맛과 향이에요.','삼킨 뒤에도 진한 맛과 향이 입안에 오래 남아요.'],
+ ['갓 자른 사과에서 나는 산뜻한 향이에요.','단맛이 강하게 느껴지지 않고 살짝 감돌아요.'],
+ ['덜 익은 사과를 떠올리게 하는 새콤하고 싱그러운 향이에요.','작은 탄산 방울이 혀끝을 살짝 간질이는 느낌이에요.'],
+ ['술이 입안을 매끄럽게 감싸고 거칠거나 떫은 느낌이 적어요.','배나 복숭아처럼 과일을 떠올리게 하는 향이에요. 향이 나더라도 꼭 단맛이 강한 건 아니에요.']
+]
+function product(i){
+ const d=drinks[i]
+ const words=d[4].split(' · ').map((word,j)=>'<button aria-expanded="false" aria-controls="tip'+i+'" data-term="'+j+'">'+word+' ⓘ</button>').join('')
+ return '<section class="item"><button class="image4" aria-label="'+d[1]+' 상세 보기" data-read="'+i+'"><svg class="cup" aria-hidden="true"><use href="#'+(d[0]===5?'cup':'bottle')+d[0]+'"/></svg><span>상세 보기</span></button><h3><button data-read="'+i+'">'+d[1]+'</button>'+bookmark(i)+'</h3><small>'+d[2]+' · '+strength(d)+'</small><div class="words" data-index="'+i+'">'+words+'<div class="meaning" role="status" id="tip'+i+'" hidden></div></div><div class="fit4">취향 적합도 '+d[5]+'</div></section>'
+}
+function draw4(){
+ const [a,b]=picks
+ if(picks.length!==2)return
+ $('stage').className='C'
+ let graph='<div class="scalehead">맛과 향의 강도 · 5단계</div>'
+ attrs.forEach((name,j)=>{
+  const x=scores[a][j],y=scores[b][j]
+  graph+='<div class="pairrow"><div class="score">'+bars(x)+'<span>'+x+'/5</span></div><b>'+name+'</b><div class="score">'+bars(y)+'<span>'+y+'/5</span></div></div>'
+ })
+ const dif=scores[a].map((v,j)=>Math.abs(v-scores[b][j])),j=dif.indexOf(Math.max(...dif))
+ const [hi,lo]=scores[a][j]>scores[b][j]?[a,b]:[b,a]
+ const summary=[0,6].includes(a)&&[0,6].includes(b)?'새콤하고 산뜻한 맛을 원하면 소비뇽 블랑을, 산미가 덜하고 부드러운 맛을 원하면 피노 그리지오를 골라보세요.':short[hi]+' 쪽이 '+short[lo]+'보다 '+['더 달아요.','더 새콤해요.','향이 더 풍부해요.','더 묵직해요.'][j]
+ $('stage').innerHTML='<div class="board4">'+product(a)+product(b)+'<div class="graph">'+graph+'</div></div><div class="conclusion"><b>가장 큰 차이 · '+attrs[j]+'</b><p>'+summary+'</p></div>'
+}
+function open4(){draw4();if(!$('duo').open)$('duo').showModal()}
+let pinnedTerm=null
+function displayTerm(tag){
+ const group=tag.closest('.terms,.words')
+ const tip=document.getElementById(tag.getAttribute('aria-controls'))
+ document.querySelectorAll('.terms button,.words button').forEach(b=>b.setAttribute('aria-expanded',b===tag))
+ document.querySelectorAll('#meaning,.meaning').forEach(el=>el.hidden=el!==tip)
+ tip.textContent=definitions[group.dataset.index][tag.dataset.term]
+}
+document.addEventListener('pointerover',e=>{
+ const tag=e.target.closest('.terms button,.words button')
+ if(tag&&e.pointerType!=='touch'&&!pinnedTerm)displayTerm(tag)
+})
+document.addEventListener('pointerout',e=>{
+ const group=e.target.closest('.terms,.words')
+ if(group&&!group.contains(e.relatedTarget)&&!pinnedTerm)hideTerms()
+})
+document.addEventListener('click',e=>{
+ const tag=e.target.closest('.terms button,.words button')
+ if(tag&&pinnedTerm!==tag){pinnedTerm=tag;displayTerm(tag)}
+ else if(!e.target.closest('#meaning,.meaning'))hideTerms()
+})
+function hideTerms(){
+ pinnedTerm=null
+ document.querySelectorAll('.terms button,.words button').forEach(b=>b.setAttribute('aria-expanded','false'))
+ document.querySelectorAll('#meaning,.meaning').forEach(el=>el.hidden=true)
+}
+$('duo').addEventListener('cancel',e=>{
+ if($('duo').querySelector('.meaning:not([hidden])')){e.preventDefault();hideTerms()}
+})
+$('duo').onclose=hideTerms
+$('duo').onclick=e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ if(btn.dataset.save!==undefined){
+  const real=$('list').querySelector('[data-save="'+btn.dataset.save+'"]')
+  if(real)real.click()
+  else {const n=drinks[btn.dataset.save][1];saved.has(n)?saved.delete(n):saved.add(n)}
+  draw4()
+ }
+ if(btn.dataset.read!==undefined){
+  if(btn.dataset.read==='0'){location.href='S03-detail.html';return}
+  const d=drinks[btn.dataset.read]
+  $('name').textContent=d[1]
+  $('body').innerHTML='<p>'+d[2]+' · '+strength(d)+'</p><b>'+d[4]+'</b><p>'+d[10]+'</p>'+(d[0]===2?'<a href="S03-detail.html">S03 상세 화면 보기 →</a>':'')
+  $('detail').showModal()
+ }
+}
+$('compare').onclick=open4
+$('dismiss').onclick=()=>$('duo').close()
+$('close').onclick=()=>$('detail').close()
+picks=[0,6];render();open4()
+</script></html>

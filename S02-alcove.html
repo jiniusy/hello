@@ -1,0 +1,217 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow · S02 주류 탐색 · Rectangular Alcove</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="S02-design.css">
+<link rel="stylesheet" href="S02-gallery.css">
+<link rel="stylesheet" href="S02-alcove.css">
+</head>
+<body class="explore walnut-edition alcove-page">
+<nav lang="en" aria-label="주요 메뉴"><a data-screen="1" href="index.html">Home</a><a data-screen="2" aria-current="page">Explore</a><a aria-disabled="true">My Archive</a><a aria-disabled="true">Saved</a></nav>
+<main>
+  <section class="hero walnut">
+    <div class="copy">
+      <h1>오늘은 어떤 술이 어울릴까요?</h1>
+      <p>함께하는 사람과 음식, 분위기에 맞는 술을 찾아보세요.</p>
+      <span class="primary">내 상황에 맞는 술 찾기<i></i></span>
+    </div>
+    <div class="still" aria-hidden="true"><span class="drink d2"><span class="glass"></span></span><span class="drink d3"><span class="glass"></span></span><span class="drink d4"><span class="glass"></span></span><span class="drink d5"><span class="glass"></span></span><span class="drink d6"><span class="glass"></span></span></div>
+  </section>
+  <section aria-label="탐색 결과">
+    <div class="head"><h2>주류 둘러보기</h2><small role="status" aria-atomic="true">7개</small></div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="주종">
+        <button type="button" aria-pressed="true">전체</button>
+        <button type="button" aria-pressed="false">와인</button>
+        <button type="button" aria-pressed="false">사케</button>
+        <button type="button" aria-pressed="false">칵테일</button>
+        <button type="button" aria-pressed="false">위스키</button>
+      </div>
+      <button type="button" class="more" aria-expanded="false" aria-controls="filters"><span id="summary" hidden></span>상세 필터<i aria-hidden="true"></i></button>
+    </div>
+    <div id="filters" hidden>
+      <label>맛과 향 <select id="taste" autocomplete="off">
+        <option value="">전체</option><option>상큼한</option><option>과일 향</option>
+        <option>깔끔한</option><option>부드러운</option><option>고소한</option>
+      </select></label>
+      <label>도수 <select id="abv" autocomplete="off">
+        <option value="">전체</option><option>10% 미만</option>
+        <option>10~20%</option><option>20% 초과</option>
+      </select></label>
+      <button class="filter-reset" type="button">필터 초기화</button>
+    </div>
+    <div class="grid gallery alcove">
+    <div class="display-row">
+    <article class="card p0" data-type="와인" data-abv="13.5" data-tastes="상큼한,깔끔한">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="클라우디 베이 소비뇽 블랑 병"><span class="bottle"></span></div>
+        <span class="fit">적합도 <em>높음</em></span>
+        <button type="button" class="compare-pick" aria-label="클라우디 베이 소비뇽 블랑 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="Cloudy Bay Sauvignon Blanc">Cloudy Bay Sauvignon Blanc</p><span class="bookmark" role="img" aria-label="클라우디 베이 소비뇽 블랑 저장"></span></div>
+        <div class="detail-row"><h3 title="클라우디 베이 소비뇽 블랑">클라우디 베이 소비뇽 블랑</h3><span class="strength"> · 와인 · 13.5%</span></div>
+      </div>
+      <p class="taste-tags"><span>상큼한 시트러스</span><span>가벼운 바디감</span></p>
+    </article>
+    <article class="card p1" data-type="사케" data-abv="16" data-tastes="과일 향,깔끔한">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="닷사이 45 병"><span class="bottle"></span></div>
+        <span class="fit">적합도 <em>보통</em></span>
+        <button type="button" class="compare-pick" aria-label="닷사이 45 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="Dassai 45">Dassai 45</p><span class="bookmark" role="img" aria-label="닷사이 45 저장"></span></div>
+        <div class="detail-row"><h3 title="닷사이 45">닷사이 45</h3><span class="strength"> · 사케 · 16%</span></div>
+      </div>
+      <p class="taste-tags"><span>은은한 과일 향</span><span>깔끔한 끝맛</span></p>
+    </article>
+    <article class="card p2" data-type="칵테일" data-abv="22" data-tastes="상큼한,과일 향">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="다이키리 칵테일 잔"><span class="cocktail walnut"><span class="drink d3"><span class="glass"></span></span></span></div>
+        <span class="fit">적합도 <em>보통</em></span>
+        <button type="button" class="compare-pick" aria-label="다이키리 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="Daiquiri">Daiquiri</p><span class="bookmark" role="img" aria-label="다이키리 저장"></span></div>
+        <div class="detail-row"><h3 title="다이키리">다이키리</h3><span class="strength"> · 칵테일 · 예시 도수 22%</span></div>
+      </div>
+      <p class="taste-tags"><span>상큼한 라임</span><span>산뜻한 산미</span></p>
+    </article>
+    <article class="card p3" data-type="위스키" data-abv="40" data-tastes="고소한">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="발베니 더블우드 12년 병"><span class="bottle"></span></div>
+        <span class="fit">적합도 <em>낮음</em></span>
+        <button type="button" class="compare-pick" aria-label="발베니 더블우드 12년 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="The Balvenie DoubleWood 12">The Balvenie DoubleWood 12</p><span class="bookmark" role="img" aria-label="발베니 더블우드 12년 저장"></span></div>
+        <div class="detail-row"><h3 title="발베니 더블우드 12년">발베니 더블우드 12년</h3><span class="strength"> · 위스키 · 40%</span></div>
+      </div>
+      <p class="taste-tags"><span>고소한 풍미</span><span>묵직한 여운</span></p>
+    </article>
+    <article class="card p4" data-type="와인" data-abv="8.5" data-tastes="상큼한,과일 향">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="닥터 엘 리슬링 병"><span class="bottle"></span></div>
+        <span class="fit">적합도 <em>높음</em></span>
+        <button type="button" class="compare-pick" aria-label="닥터 엘 리슬링 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="Dr. L Riesling">Dr. L Riesling</p><span class="bookmark" role="img" aria-label="닥터 엘 리슬링 저장"></span></div>
+        <div class="detail-row"><h3 title="닥터 엘 리슬링">닥터 엘 리슬링</h3><span class="strength"> · 와인 · 8.5%</span></div>
+      </div>
+      <p class="taste-tags"><span>상큼한 사과 향</span><span>은은한 단맛</span></p>
+    </article>
+    <article class="card p5" data-type="와인" data-abv="11" data-tastes="과일 향,상큼한,깔끔한">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="라 마르카 프로세코 병"><span class="bottle"></span></div>
+        <span class="fit">적합도 <em>높음</em></span>
+        <button type="button" class="compare-pick" aria-label="라 마르카 프로세코 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="La Marca Prosecco">La Marca Prosecco</p><span class="bookmark" role="img" aria-label="라 마르카 프로세코 저장"></span></div>
+        <div class="detail-row"><h3 title="라 마르카 프로세코">라 마르카 프로세코</h3><span class="strength"> · 와인 · 11%</span></div>
+      </div>
+      <p class="taste-tags"><span>청사과 향</span><span>가벼운 기포</span></p>
+    </article>
+    <article class="card p6" data-type="와인" data-abv="12.5" data-tastes="부드러운,과일 향">
+      <div class="showcase">
+        <div class="photo" role="img" aria-label="오이스터 베이 피노 그리지오 병"><span class="bottle"></span></div>
+        <span class="fit">적합도 <em>보통</em></span>
+        <button type="button" class="compare-pick" aria-label="오이스터 베이 피노 그리지오 비교해보기">비교해보기</button>
+      </div>
+      <div class="names">
+        <div class="title-row"><p lang="en" title="Oyster Bay Pinot Grigio">Oyster Bay Pinot Grigio</p><span class="bookmark" role="img" aria-label="오이스터 베이 피노 그리지오 저장"></span></div>
+        <div class="detail-row"><h3 title="오이스터 베이 피노 그리지오">오이스터 베이 피노 그리지오</h3><span class="strength"> · 와인 · 12.5%</span></div>
+      </div>
+      <p class="taste-tags"><span>부드러운 질감</span><span>과일 향</span></p>
+    </article>
+    </div>
+    </div>
+    <div id="empty-results" hidden>
+      <p>조건에 맞는 술이 없어요.</p>
+      <button type="button" class="filter-reset">필터 초기화</button>
+    </div>
+  </section>
+</main>
+<script>
+  const types = [...document.querySelectorAll('.chips button')];
+  const cards = document.querySelectorAll('.alcove .card');
+  const more = document.querySelector('.more');
+  const panel = document.getElementById('filters');
+  const summary = document.getElementById('summary');
+  const taste = document.getElementById('taste');
+  const abv = document.getElementById('abv');
+  const empty = document.getElementById('empty-results');
+  const resultCount = document.querySelector('.head small');
+  let activeType = types[0];
+
+  function updateFilters() {
+    more.setAttribute('aria-expanded', String(!panel.hidden));
+    const conditions = [taste.value, abv.value].filter(Boolean);
+    summary.hidden = !panel.hidden || !conditions.length;
+    summary.textContent = conditions.join(' · ');
+    for (const button of types) {
+      button.setAttribute('aria-pressed', String(button === activeType));
+    }
+
+    let count = 0;
+    for (const card of cards) {
+      const product = card.dataset;
+      const strength = Number(product.abv);
+      const range = strength < 10 ? '10% 미만' : strength <= 20 ? '10~20%' : '20% 초과';
+      const matches = (activeType === types[0] || activeType.textContent === product.type)
+        && (!taste.value || product.tastes.split(',').includes(taste.value))
+        && (!abv.value || abv.value === range);
+      card.hidden = !matches;
+      if (matches) count++;
+    }
+    if (resultCount.textContent !== count + '개') resultCount.textContent = count + '개';
+    empty.hidden = count !== 0;
+  }
+
+  for (const button of types) {
+    button.addEventListener('click', () => {
+      activeType = button;
+      updateFilters();
+    });
+  }
+  more.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    updateFilters();
+  });
+  taste.addEventListener('change', updateFilters);
+  abv.addEventListener('change', updateFilters);
+  for (const reset of document.querySelectorAll('.filter-reset')) {
+    reset.addEventListener('click', () => {
+      activeType = types[0];
+      taste.value = abv.value = '';
+      updateFilters();
+      if (empty.contains(reset)) activeType.focus();
+    });
+  }
+
+  const exploreMenu = document.querySelector('.alcove-page > nav');
+  window.addEventListener('pageshow', (event) => {
+    exploreMenu.querySelector('[data-screen="2"]').setAttribute('aria-current', 'page');
+    updateFilters();
+
+    // New menu visits start at the top. History traversal restores its own position.
+    const entry = performance.getEntriesByType('navigation')[0];
+    if (!event.persisted && entry?.type === 'navigate' && !location.hash) {
+      window.scrollTo(0, 0);
+    }
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
